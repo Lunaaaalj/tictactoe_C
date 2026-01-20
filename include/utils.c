@@ -39,32 +39,38 @@ void utils_draw_board(const Cell board[][3], WINDOW *win, int CURS_X, int CURS_Y
     getmaxyx(win, Y_MAX, X_MAX);
     int x_coord = X_MAX / 2 - 2;
     int y_coord = Y_MAX / 2 - 2;
-    mvwprintw(win,
-              y_coord, x_coord, "%c|%c|%c",
-              utils_cell_to_ch(board[0][0]),
-              utils_cell_to_ch(board[0][1]),
-              utils_cell_to_ch(board[0][2]));
-    mvwprintw(win, y_coord + 1, x_coord, "-+-+-");
-    mvwprintw(win,
-              y_coord + 2, x_coord, "%c|%c|%c",
-              utils_cell_to_ch(board[1][0]),
-              utils_cell_to_ch(board[1][1]),
-              utils_cell_to_ch(board[1][2]));
-    mvwprintw(win, y_coord + 3, x_coord, "-+-+-");
-    mvwprintw(win,
-              y_coord + 4, x_coord, "%c|%c|%c",
-              utils_cell_to_ch(board[2][0]),
-              utils_cell_to_ch(board[2][1]),
-              utils_cell_to_ch(board[2][2]));
+    wclear(win);
+    box(win, 0, 0);
+    mvwprintw(win, 0, 2, "TicTacToe");
+    for (int i = 0; i < BOARD_SIZE; ++i)
+    {
+        int actual_y = y_coord + i * 2;
+        for (int j = 0; j < BOARD_SIZE; ++j)
+        {
+            int actual_x = x_coord + j * 2;
+            if (i == CURS_Y && j == CURS_X)
+                wattron(win, COLOR_PAIR(2));
+            else
+                wattron(win, COLOR_PAIR(1));
+            mvwaddch(win, actual_y, actual_x, utils_cell_to_ch(board[i][j]));
+            wattroff(win, COLOR_PAIR(1));
+            wattroff(win, COLOR_PAIR(2));
+            if (j < 2)
+                mvwaddch(win, actual_y, actual_x + 1, '|');
+        }
+        if (i < 2)
+            mvwprintw(win, actual_y + 1, x_coord, "%s", "-+-+-");
+    }
+    wrefresh(win);
 }
 
 int utils_cell_value(const Cell cell)
 {
-    if (cell == PLAYER_O)
+    if (cell == CELL_O)
         return 1;
-    else if (cell == PLAYER_X)
+    else if (cell == CELL_X)
         return -1;
-    else if (cell == PLAYER_NAN)
+    else if (cell == CELL_EMPTY)
         return 0;
     else
     {

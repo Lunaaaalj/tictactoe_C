@@ -9,3 +9,5 @@ include_directories(../include)
 add_executable(ttt main.c)
 
 target_link_libraries(ttt ${CURSES_LIBRARIES})
+
+target_link_options(ttt PRIVATE -fsanitize=address)

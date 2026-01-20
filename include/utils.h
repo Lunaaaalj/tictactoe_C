@@ -19,7 +19,7 @@ typedef enum
 } player;
 
 void utils_kill(const char *msg, WINDOW **CURSES_WIN);
-void utils_draw_board(const Cell board[][3], WINDOW *win);
+void utils_draw_board(const Cell board[][3], WINDOW *win, int CURS_X, int CURS_Y);
 char utils_cell_to_ch(const Cell cell);
 player utils_check_winner(const Cell board[][3]);
 int utils_cell_value(const Cell cell);

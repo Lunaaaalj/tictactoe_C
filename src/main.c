@@ -5,12 +5,6 @@
 
 int main()
 {
-    start_color();
-
-    use_default_colors();
-
-    init_pair(1, -1, -1);
-    init_pair(2, -1, COLOR_WHITE);
 
     Cell board[3][3];
     for (int i = 0; i < 3; ++i)
@@ -23,6 +17,10 @@ int main()
     initscr();
     noecho();
     curs_set(0);
+    start_color();
+    use_default_colors();
+    init_pair(1, -1, -1);
+    init_pair(2, -1, COLOR_WHITE);
     int Y_MAX, X_MAX;
     int H_LENGTH = 20;
     int V_LENGTH = 11;
@@ -35,15 +33,11 @@ int main()
         utils_kill("[ERROR] -- Terminal window is too small\n", windows);
     }
     WINDOW *win = newwin(V_LENGTH, H_LENGTH, Y_MAX / 2 - V_LENGTH / 2, X_MAX / 2 - H_LENGTH / 2);
-    box(win, 0, 0);
-    mvwprintw(win, 0, 2, "TicTacToe");
-    utils_draw_board(board, win);
-    wrefresh(win);
+    utils_draw_board(board, win, x_curs, y_curs);
     int ch;
     while ((ch = wgetch(win)) != 'q')
     {
-        utils_draw_board(board, win);
-        wrefresh(win);
+        utils_draw_board(board, win, x_curs, y_curs);
         switch (ch)
         {
         case KEY_RESIZE:
