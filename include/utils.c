@@ -1,6 +1,5 @@
 #include "utils.h"
 
-#define BOARD_SIZE 3
 #define WIN_SUM_O BOARD_SIZE
 #define WIN_SUM_X -BOARD_SIZE
 
@@ -13,7 +12,8 @@ void utils_kill(const char *msg, WINDOW **CURSES_WIN)
         ++it;
     }
     endwin();
-    printf("%s", msg);
+    printf("%s\n", msg);
+    fflush(stdout);
     exit(1);
 }
 
@@ -154,4 +154,46 @@ void utils_player_toggle(player *turn)
         *turn = PLAYER_NAN;
         break;
     }
+}
+
+char *utils_winner_to_str(player winner)
+{
+    switch (winner)
+    {
+    case PLAYER_O:
+        return "O WINS!";
+    case PLAYER_X:
+        return "X WINS!";
+    case PLAYER_NAN:
+        return "STALEMATE!";
+    default:
+        return " ";
+    }
+}
+
+bool utils_board_is_full(const Cell board[BOARD_SIZE][BOARD_SIZE])
+{
+    for (int i = 0; i < BOARD_SIZE; ++i)
+    {
+        for (int j = 0; j < BOARD_SIZE; ++j)
+        {
+            if (board[i][j] == CELL_EMPTY)
+                return false;
+        }
+    }
+    return true;
+}
+
+void utils_reset(Cell board[BOARD_SIZE][BOARD_SIZE], player *TURN, player *winner, int *x_curs, int *y_curs)
+{
+    for (int i = 0; i < BOARD_SIZE; ++i)
+    {
+        for (int j = 0; j < BOARD_SIZE; ++j)
+        {
+            board[i][j] = CELL_EMPTY;
+        }
+    }
+    *TURN = PLAYER_X;
+    *winner = PLAYER_NAN;
+    *x_curs = *y_curs = 1;
 }

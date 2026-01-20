@@ -1,6 +1,8 @@
 #ifndef UTILS_H
 #define UTILS_H
 
+#define BOARD_SIZE 3
+
 #include <curses.h>
 #include <stdlib.h>
 #include <string.h>
@@ -27,5 +29,8 @@ int utils_cell_value(const Cell cell);
 char *utils_player_to_str(player turn);
 Cell utils_player_to_cell(player turn);
 void utils_player_toggle(player *turn);
+char *utils_winner_to_str(player winner);
+bool utils_board_is_full(const Cell board[][3]);
+void utils_reset(Cell board[BOARD_SIZE][BOARD_SIZE], player *TURN, player *winner, int *x_curs, int *y_curs);
 
 #endif // UTILS_H

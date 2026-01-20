@@ -21,12 +21,13 @@ int main()
     use_default_colors();
     init_pair(1, -1, -1);
     init_pair(2, -1, COLOR_WHITE);
-    int Y_MAX, X_MAX;
+    int Y_MAX, X_MAX, Ywin_MAX, Xwin_MAX;
     int H_LENGTH = 20;
     int V_LENGTH = 11;
     int x_curs, y_curs;
     x_curs = y_curs = 1;
     player TURN = PLAYER_X;
+    player winner = PLAYER_NAN;
     getmaxyx(stdscr, Y_MAX, X_MAX);
     if (Y_MAX < V_LENGTH || X_MAX < H_LENGTH || X_MAX < 0 || Y_MAX < 0)
     {
@@ -35,9 +36,10 @@ int main()
     }
     WINDOW *win = newwin(V_LENGTH, H_LENGTH, Y_MAX / 2 - V_LENGTH / 2, X_MAX / 2 - H_LENGTH / 2);
     keypad(win, true);
+    getmaxyx(win, Ywin_MAX, Xwin_MAX);
     utils_draw_board(board, win, x_curs, y_curs, TURN);
     int ch;
-    while ((ch = wgetch(win)) != 'q')
+    while (winner == PLAYER_NAN && (ch = wgetch(win)) != 'q')
     {
         switch (ch)
         {
@@ -85,7 +87,24 @@ int main()
             break;
         }
         utils_draw_board(board, win, x_curs, y_curs, TURN);
+        if ((winner = utils_check_winner(board)) != PLAYER_NAN || utils_board_is_full(board))
+        {
+            char *str = utils_winner_to_str(winner);
+            mvwprintw(win, Ywin_MAX - 1, Xwin_MAX / 2 - strlen(str) / 2, "%s", str);
+            wrefresh(win);
+            while (true)
+            {
+                if ((ch = wgetch(win)) == '\n' || ch == KEY_ENTER || ch == '\r')
+                {
+                    utils_reset(board, &TURN, &winner, &x_curs, &y_curs);
+                    utils_draw_board(board, win, x_curs, y_curs, TURN);
+                    break;
+                }
+                else if (ch == 'q')
+                    break;
+            }
+        }
     }
     WINDOW *windows[2] = {win, NULL};
-    utils_kill("Bye!\n", windows);
+    utils_kill("Bye!", windows);
 }
