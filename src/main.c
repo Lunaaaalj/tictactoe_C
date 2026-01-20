@@ -26,6 +26,7 @@ int main()
     int V_LENGTH = 11;
     int x_curs, y_curs;
     x_curs = y_curs = 1;
+    player TURN = PLAYER_X;
     getmaxyx(stdscr, Y_MAX, X_MAX);
     if (Y_MAX < V_LENGTH || X_MAX < H_LENGTH || X_MAX < 0 || Y_MAX < 0)
     {
@@ -33,11 +34,11 @@ int main()
         utils_kill("[ERROR] -- Terminal window is too small\n", windows);
     }
     WINDOW *win = newwin(V_LENGTH, H_LENGTH, Y_MAX / 2 - V_LENGTH / 2, X_MAX / 2 - H_LENGTH / 2);
-    utils_draw_board(board, win, x_curs, y_curs);
+    keypad(win, true);
+    utils_draw_board(board, win, x_curs, y_curs, TURN);
     int ch;
     while ((ch = wgetch(win)) != 'q')
     {
-        utils_draw_board(board, win, x_curs, y_curs);
         switch (ch)
         {
         case KEY_RESIZE:
@@ -51,9 +52,39 @@ int main()
             mvwin(win, Y_MAX / 2 - V_LENGTH / 2, X_MAX / 2 - H_LENGTH / 2);
             refresh();
             break;
+        case 'j':
+        case KEY_DOWN:
+            if (y_curs < BOARD_SIZE - 1)
+                ++y_curs;
+            break;
+        case 'k':
+        case KEY_UP:
+            if (y_curs > 0)
+                --y_curs;
+            break;
+        case 'h':
+        case KEY_LEFT:
+            if (x_curs > 0)
+                --x_curs;
+            break;
+        case 'l':
+        case KEY_RIGHT:
+            if (x_curs < BOARD_SIZE - 1)
+                ++x_curs;
+            break;
+        case KEY_ENTER:
+        case '\n':
+        case '\r':
+            if (board[y_curs][x_curs] == CELL_EMPTY)
+            {
+                board[y_curs][x_curs] = utils_player_to_cell(TURN);
+                utils_player_toggle(&TURN);
+            }
+            break;
         default:
             break;
         }
+        utils_draw_board(board, win, x_curs, y_curs, TURN);
     }
     WINDOW *windows[2] = {win, NULL};
     utils_kill("Bye!\n", windows);

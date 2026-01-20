@@ -28,12 +28,12 @@ char utils_cell_to_ch(const Cell cell)
     else
     {
         WINDOW *windows[1] = {NULL};
-        utils_kill("[FATAL ERROR] -- utils_cell_to_ch(const Cell) received unkown value", windows);
+        utils_kill("[FATAL ERROR] -- utils_cell_to_ch(const Cell) received unkown value", windows); // impossible but just in case;
     }
     return ' ';
 }
 
-void utils_draw_board(const Cell board[][3], WINDOW *win, int CURS_X, int CURS_Y)
+void utils_draw_board(const Cell board[][3], WINDOW *win, int CURS_X, int CURS_Y, player turn)
 {
     int X_MAX, Y_MAX;
     getmaxyx(win, Y_MAX, X_MAX);
@@ -61,6 +61,8 @@ void utils_draw_board(const Cell board[][3], WINDOW *win, int CURS_X, int CURS_Y
         if (i < 2)
             mvwprintw(win, actual_y + 1, x_coord, "%s", "-+-+-");
     }
+    char *str = utils_player_to_str(turn);
+    mvwprintw(win, Y_MAX - 1, X_MAX / 2 - strlen(str) / 2, "%s", str);
     wrefresh(win);
 }
 
@@ -102,4 +104,54 @@ player utils_check_winner(const Cell board[][3])
             continue; // EMPTY RETURNS 0
     }
     return PLAYER_NAN;
+}
+
+char *utils_player_to_str(player turn)
+{
+    switch (turn)
+    {
+    case PLAYER_O:
+        return "TURN 0";
+
+    case PLAYER_X:
+        return "TURN X";
+
+    default:
+        return " ";
+    }
+}
+
+Cell utils_player_to_cell(player turn)
+{
+    switch (turn)
+    {
+    case PLAYER_NAN:
+        return CELL_EMPTY;
+
+    case PLAYER_O:
+        return CELL_O;
+
+    case PLAYER_X:
+        return CELL_X;
+
+    default:
+        return CELL_EMPTY;
+    }
+}
+
+void utils_player_toggle(player *turn)
+{
+    switch (*turn)
+    {
+    case PLAYER_O:
+        *turn = PLAYER_X;
+        break;
+    case PLAYER_X:
+        *turn = PLAYER_O;
+        break;
+    case PLAYER_NAN:
+    default:
+        *turn = PLAYER_NAN;
+        break;
+    }
 }
