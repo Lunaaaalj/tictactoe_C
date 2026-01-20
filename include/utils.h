@@ -8,7 +8,7 @@ typedef enum
 {
     CELL_EMPTY,
     CELL_X,
-    CELL_O
+    CELL_O,
 } Cell;
 
 typedef enum

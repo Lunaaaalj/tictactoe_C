@@ -33,7 +33,7 @@ char utils_cell_to_ch(const Cell cell)
     return ' ';
 }
 
-void utils_draw_board(const Cell board[][3], WINDOW *win)
+void utils_draw_board(const Cell board[][3], WINDOW *win, int CURS_X, int CURS_Y)
 {
     int X_MAX, Y_MAX;
     getmaxyx(win, Y_MAX, X_MAX);
@@ -44,13 +44,13 @@ void utils_draw_board(const Cell board[][3], WINDOW *win)
               utils_cell_to_ch(board[0][0]),
               utils_cell_to_ch(board[0][1]),
               utils_cell_to_ch(board[0][2]));
-    mvwprintw(win, y_coord + 1, x_coord, "-----");
+    mvwprintw(win, y_coord + 1, x_coord, "-+-+-");
     mvwprintw(win,
               y_coord + 2, x_coord, "%c|%c|%c",
               utils_cell_to_ch(board[1][0]),
               utils_cell_to_ch(board[1][1]),
               utils_cell_to_ch(board[1][2]));
-    mvwprintw(win, y_coord + 3, x_coord, "-----");
+    mvwprintw(win, y_coord + 3, x_coord, "-+-+-");
     mvwprintw(win,
               y_coord + 4, x_coord, "%c|%c|%c",
               utils_cell_to_ch(board[2][0]),

@@ -5,6 +5,13 @@
 
 int main()
 {
+    start_color();
+
+    use_default_colors();
+
+    init_pair(1, -1, -1);
+    init_pair(2, -1, COLOR_WHITE);
+
     Cell board[3][3];
     for (int i = 0; i < 3; ++i)
     {
@@ -19,6 +26,8 @@ int main()
     int Y_MAX, X_MAX;
     int H_LENGTH = 20;
     int V_LENGTH = 11;
+    int x_curs, y_curs;
+    x_curs = y_curs = 1;
     getmaxyx(stdscr, Y_MAX, X_MAX);
     if (Y_MAX < V_LENGTH || X_MAX < H_LENGTH || X_MAX < 0 || Y_MAX < 0)
     {
@@ -33,6 +42,8 @@ int main()
     int ch;
     while ((ch = wgetch(win)) != 'q')
     {
+        utils_draw_board(board, win);
+        wrefresh(win);
         switch (ch)
         {
         case KEY_RESIZE:
