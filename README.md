@@ -91,6 +91,8 @@ This algorithm is efficient (O(n²) where n=3) and elegant, using arithmetic pro
 gcc -o tictactoe src/main.c -lncurses
 ```
 
+**Note**: The build command only needs `main.c` because it directly includes `utils.c` (see "Known Issues" section below for details on this unconventional pattern).
+
 ### Run the Game
 
 ```bash
@@ -119,9 +121,10 @@ Make sure your terminal is at least 20 columns wide and 11 rows tall.
 
 ### Known Issues
 
-1. **Header Include Pattern**: The code includes `utils.c` directly instead of using `utils.h` and linking object files. This is unconventional and can cause issues with larger projects.
+1. **Header Include Pattern**: The code includes `utils.c` directly in `main.c` (line 3) instead of using `utils.h` and linking object files. This is unconventional and can cause issues with larger projects.
+   - **Current Implementation**: `main.c` contains `#include "utils.c"` which is why the build command only needs to compile `main.c`
    - **Impact**: Works for this small project but doesn't follow best practices
-   - **Recommendation**: Use proper header/source separation and link compiled object files
+   - **Recommendation**: Use proper header/source separation with `#include "utils.h"` in main.c and compile both source files separately, then link them
 
 2. **Terminal Size Dependency**: The game requires a minimum terminal size (20×11)
    - **Impact**: May crash or display incorrectly on very small terminals
